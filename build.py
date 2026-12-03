@@ -75,7 +75,7 @@ dest = pathlib.Path(sys.argv[2]); dest.mkdir(parents=True, exist_ok=True)
 name = sys.argv[3] if len(sys.argv) > 3 else 'privacy.html'
 (dest / name).write_text(page(title, '\n'.join(out)), encoding='utf-8')
 (dest / 'index.html').write_text(page('NAVI 가계부', '''<h1>NAVI 가계부</h1>
-<p>쓴 돈이 월급의 몇 %인지 늘 보이고, 선을 넘으면 폰이 먼저 알려 주는 안드로이드 가계부예요. 기록은 폰 안에만 있어요.</p>
+<p>쓴 돈이 월급의 몇 %인지 늘 보이고, 선을 넘으면 폰이 먼저 알려 주는 안드로이드 가계부예요. 기록은 회사 서버가 아니라 폰 안에 있어요.</p>
 <ul><li><a href="privacy.html">개인정보처리방침</a></li><li><a href="terms.html">이용약관</a></li></ul>'''), encoding='utf-8')
 (dest / '.nojekyll').write_text('', encoding='utf-8')
 print('ok', len(out))
