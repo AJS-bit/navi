@@ -1,4 +1,7 @@
-"""처리방침 md → 정적 페이지(index.html · privacy.html). 표 · 목록 · 굵게 · 링크 · 코드만 다룬다."""
+"""md → 정적 페이지. 표 · 목록 · 굵게 · 링크 · 코드만 다룬다.
+   python3 build.py privacy-policy.md .            → privacy.html · index.html
+   python3 build.py terms-of-service.md . terms.html → terms.html(이용약관 · 2026-12-03) · index.html
+"""
 import html, re, sys, pathlib
 here = pathlib.Path(__file__).parent
 src = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8')
@@ -69,9 +72,10 @@ def page(t, body):
 </div></main></body></html>
 '''
 dest = pathlib.Path(sys.argv[2]); dest.mkdir(parents=True, exist_ok=True)
-(dest / 'privacy.html').write_text(page(title, '\n'.join(out)), encoding='utf-8')
+name = sys.argv[3] if len(sys.argv) > 3 else 'privacy.html'
+(dest / name).write_text(page(title, '\n'.join(out)), encoding='utf-8')
 (dest / 'index.html').write_text(page('NAVI 가계부', '''<h1>NAVI 가계부</h1>
 <p>쓴 돈이 월급의 몇 %인지 늘 보이고, 선을 넘으면 폰이 먼저 알려 주는 안드로이드 가계부예요. 기록은 폰 안에만 있어요.</p>
-<ul><li><a href="privacy.html">개인정보처리방침</a></li></ul>'''), encoding='utf-8')
+<ul><li><a href="privacy.html">개인정보처리방침</a></li><li><a href="terms.html">이용약관</a></li></ul>'''), encoding='utf-8')
 (dest / '.nojekyll').write_text('', encoding='utf-8')
 print('ok', len(out))
